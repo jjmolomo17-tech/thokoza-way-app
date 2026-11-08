@@ -3,8 +3,22 @@ import { View, Text } from "react-native";
 
 export default function WelcomeScreen() {
   return (
-    <View>
-      <Text>Welcome Screen</Text>
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: "white",
+      }}
+    >
+      <Text
+        style={{
+          fontSize: 30,
+          fontWeight: "bold",
+        }}
+      >
+        AVBOB Thokoza Way
+      </Text>
     </View>
   );
 }
