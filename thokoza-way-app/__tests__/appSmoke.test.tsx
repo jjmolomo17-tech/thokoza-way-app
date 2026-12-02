@@ -12,13 +12,13 @@ function OfflineStatusBanner({ isOffline }: { isOffline: boolean }) {
 }
 
 describe('AVBOB Thokoza Way — UI Component Smoke Tests', () => {
-  test('T-US-06: renders offline indicator banner when disconnected', () => {
-    const { getByText } = render(<OfflineStatusBanner isOffline={true} />);
+  test('T-US-06: renders offline indicator banner when disconnected', async () => {
+    const { getByText } = await render(<OfflineStatusBanner isOffline={true} />);
     expect(getByText('Offline Mode — Using Downloaded Cemetery Pack')).toBeTruthy();
   });
 
-  test('hides offline banner when device is online', () => {
-    const { queryByText } = render(<OfflineStatusBanner isOffline={false} />);
+  test('hides offline banner when device is online', async () => {
+    const { queryByText } = await render(<OfflineStatusBanner isOffline={false} />);
     expect(queryByText('Offline Mode — Using Downloaded Cemetery Pack')).toBeNull();
   });
 });
