@@ -1,4 +1,1 @@
-{
-  "compilerOptions": {},
-  "extends": "expo/tsconfig.base"
-}
+{"extends":"./thokoza-way-app/tsconfig.json","compilerOptions":{"types":["jest"]}}
