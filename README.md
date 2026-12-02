@@ -1,154 +1,58 @@
-## # AVBOB Thokoza Way
+# AVBOB Thokoza Way
 
-## Overview
+An offline-capable cross-platform mobile and web application built with **React Native (Expo)**, **TypeScript**, and **Supabase** to help mourners locate graves within **2-metre GPS accuracy**, download lightweight offline **Cemetery Packs (< 5 MB)**, and preserve family memories in **Digital Memorial Vaults**.
 
-AVBOB Thokoza Way is a mobile application designed to help mourners locate graves quickly and accurately within cemeteries.
-
-The application provides:
-
-- Grave search functionality
-- Grave details viewing
-- Navigation support
-- Memorial vault management
-- Registration workflows
-- Offline-ready architecture
-
----
+## Core Features
+* **Deceased & Grave Record Search (`S4`, `S5`):** Search grave registries by surname, first name, or plot number with offline fallback.
+* **Offline Cemetery Packs (`S6`):** Download compressed cemetery maps and grave records (`≤ 5 MB`) with SHA-256 integrity checks for zero-signal cemetery visits.
+* **GPS Pedestrian Wayfinding (`S7`):** Real-time distance and compass bearing HUD with `≤ 2.0m` arrival detection.
+* **Digital Memorial Vaults (`S8`, `S9`):** Create public or `family_only` memorial pages with epitaphs and family tributes enforced by Supabase Row Level Security (RLS).
+* **Visit History & Statistics (`S10`):** Automatic visit logging with an offline sync queue.
 
 ## Tech Stack
+* **Frontend:** Expo SDK, React Native, React Native Web, TypeScript, NativeWind
+* **Backend & Auth:** Supabase (PostgreSQL, GoTrue Auth, Row Level Security, Storage)
+* **Testing:** Jest, React Native Testing Library (RNTL), pgTAP, Maestro
 
-Frontend
+## Prerequisites
+* Node.js `>= 20.x` and `npm >= 10.x`
+* Expo Go (Android/iOS) or a modern web browser
 
-- React Native
-- Expo
-- TypeScript
+## Getting Started
 
-Backend
+1. **Clone the repository and install dependencies:**
+   ```bash
+   git clone https://github.com
+   cd thokoza-way-app
+   npm install
+   npx expo install react-native-web react-dom
+   ```
 
-- Supabase
-- PostgreSQL
+2. **Configure environment variables:**
+   ```bash
+   cp .env.example .env
+   ```
+   Fill in your `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` in `.env`.
 
-Libraries
+3. **Run the application:**
+   ```bash
+   # Start Expo dev server (press 'w' for Web or scan QR with Expo Go)
+   npx expo start
 
-- React Navigation
-- Expo Location
-- Async Storage
+   # Or launch Web directly
+   npx expo start --web
+   ```
 
----
-
-## Folder Structure
-
-```text
-app
-│
-├── components
-│   ├── AppButton.tsx
-│   ├── GraveCard.tsx
-│   └── SearchBar.tsx
-│
-├── lib
-│   ├── constants.ts
-│   └── supabase.ts
-│
-├── navigation
-│   └── AppNavigator.tsx
-│
-└── screens
-    ├── WelcomeScreen.tsx
-    ├── LoginScreen.tsx
-    ├── HomeScreen.tsx
-    ├── SearchScreen.tsx
-    ├── GraveDetailsScreen.tsx
-    ├── NavigationScreen.tsx
-    ├── DownloadsScreen.tsx
-    ├── MemorialVaultScreen.tsx
-    ├── RegistrationScreen.tsx
-    └── SettingsScreen.tsx
-```
-
----
-
-## Installation
-
-Install dependencies:
-
+## Running Tests
 ```bash
-npm install
+# Run unit & component tests
+npm test
+
+# Run TypeScript typecheck
+npx tsc --noEmit
 ```
 
-Install Expo:
-
-```bash
-npm install expo
-```
-
-Run the application:
-
-```bash
-npx expo start
-```
-
----
-
-## Environment Variables
-
-Create a .env file:
-
-```env
-EXPO_PUBLIC_SUPABASE_URL=your-project-url
-
-EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-```
-
----
-
-## Features
-
-### Search Graves
-
-Users can search for graves by name.
-
-### Grave Details
-
-Users can view grave information and location details.
-
-### Navigation
-
-GPS-based navigation guidance.
-
-### Memorial Vault
-
-Digital memorial functionality for family remembrance.
-
-### Registration
-
-Allows cemetery staff to register graves.
-
-### Downloads
-
-Offline cemetery pack management.
-
-### Settings
-
-Account and application settings.
-
----
-
-## Future Enhancements
-
-- Offline route calculation
-- Cemetery map downloads
-- GPS accuracy improvements
-- Memorial image uploads
-- Analytics dashboard
-- Enhanced security controls
-
----
-
-## Author
-
-Joy Molomo
-
-
-
-AVBOB Thokoza Way Project
+## Project Documentation
+* `IMPLEMENTATION_PLAN.md` — Phased TDD build specification, database schema, RLS rules, and traceability matrix.
+* `docs/PRD.md` — Full Product Requirements Document (v1.0).
+* `docs/designs/` — Stitch UI screen exports (`S1–S10`).
